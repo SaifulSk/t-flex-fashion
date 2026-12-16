@@ -37,8 +37,8 @@ export default function CheckoutPage() {
     city: "",
     state: "",
     postalCode: "",
-    country: "United States",
-    paymentMethod: "card",
+    country: "India",
+    paymentMethod: "upi",
     deliveryOption: "standard"
   });
 
@@ -46,7 +46,7 @@ export default function CheckoutPage() {
     number: "•••• •••• •••• 4242",
     expiry: "12/28",
     cvc: "888",
-    name: "Alex Rivera"
+    name: "Aarav Sharma"
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -313,7 +313,7 @@ export default function CheckoutPage() {
                     value={formData.firstName}
                     onChange={handleChange}
                     className="input-field"
-                    placeholder="Jordan"
+                    placeholder="Aarav"
                   />
                 </div>
                 <div>
@@ -327,7 +327,7 @@ export default function CheckoutPage() {
                     value={formData.lastName}
                     onChange={handleChange}
                     className="input-field"
-                    placeholder="Miller"
+                    placeholder="Sharma"
                   />
                 </div>
               </div>
@@ -344,7 +344,7 @@ export default function CheckoutPage() {
                     value={formData.email}
                     onChange={handleChange}
                     className="input-field"
-                    placeholder="jordan@example.com"
+                    placeholder="aarav@example.in"
                   />
                 </div>
                 <div>
@@ -358,7 +358,7 @@ export default function CheckoutPage() {
                     value={formData.phone}
                     onChange={handleChange}
                     className="input-field"
-                    placeholder="+1 (555) 000-0000"
+                    placeholder="+91 98765 43210"
                   />
                 </div>
               </div>
@@ -374,7 +374,7 @@ export default function CheckoutPage() {
                   value={formData.address}
                   onChange={handleChange}
                   className="input-field"
-                  placeholder="742 Evergreen Terrace, Apt 4B"
+                  placeholder="14B Linking Road, Bandra West"
                 />
               </div>
 
@@ -390,12 +390,12 @@ export default function CheckoutPage() {
                     value={formData.city}
                     onChange={handleChange}
                     className="input-field"
-                    placeholder="Springfield"
+                    placeholder="Mumbai"
                   />
                 </div>
                 <div>
                   <label style={{ fontSize: "0.75rem", color: "var(--text-secondary)", display: "block", marginBottom: "4px" }}>
-                    State / Region *
+                    State *
                   </label>
                   <input
                     type="text"
@@ -404,12 +404,12 @@ export default function CheckoutPage() {
                     value={formData.state}
                     onChange={handleChange}
                     className="input-field"
-                    placeholder="CA"
+                    placeholder="Maharashtra"
                   />
                 </div>
                 <div>
                   <label style={{ fontSize: "0.75rem", color: "var(--text-secondary)", display: "block", marginBottom: "4px" }}>
-                    Zip Code *
+                    PIN Code *
                   </label>
                   <input
                     type="text"
@@ -418,7 +418,7 @@ export default function CheckoutPage() {
                     value={formData.postalCode}
                     onChange={handleChange}
                     className="input-field"
-                    placeholder="90210"
+                    placeholder="400050"
                   />
                 </div>
               </div>
@@ -569,9 +569,10 @@ export default function CheckoutPage() {
                     display: "flex",
                     flexDirection: "column",
                     gap: "12px",
-                    background: "rgba(0, 0, 0, 0.25)",
+                    background: "var(--bg-tertiary)",
                     padding: "16px",
-                    borderRadius: "var(--radius-md)"
+                    borderRadius: "var(--radius-md)",
+                    border: "1px solid var(--border-subtle)"
                   }}
                 >
                   <div>
@@ -694,7 +695,7 @@ export default function CheckoutPage() {
                       width: "60px",
                       height: "65px",
                       objectFit: "contain",
-                      background: "#0d0e14",
+                      background: "var(--bg-tertiary)",
                       borderRadius: "var(--radius-md)",
                       border: "1px solid var(--border-subtle)"
                     }}

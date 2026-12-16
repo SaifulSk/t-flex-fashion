@@ -4,7 +4,8 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 
 const ThemeContext = createContext({
   theme: "light",
-  toggleTheme: () => {}
+  toggleTheme: () => {},
+  mounted: false
 });
 
 export const ThemeProvider = ({ children }) => {
@@ -12,20 +13,19 @@ export const ThemeProvider = ({ children }) => {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    let initial = "light";
     try {
       const savedTheme = localStorage.getItem("tflex_theme");
       if (savedTheme === "dark" || savedTheme === "light") {
-        setTheme(savedTheme);
-        document.documentElement.setAttribute("data-theme", savedTheme);
-      } else {
-        // Default to light mode as requested
-        setTheme("light");
-        document.documentElement.setAttribute("data-theme", "light");
+        initial = savedTheme;
       }
-    } catch (e) {
-      document.documentElement.setAttribute("data-theme", "light");
-    }
-    setMounted(true);
+    } catch {}
+    document.documentElement.setAttribute("data-theme", initial);
+    const raf = requestAnimationFrame(() => {
+      setTheme(initial);
+      setMounted(true);
+    });
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   const toggleTheme = () => {
@@ -34,7 +34,7 @@ export const ThemeProvider = ({ children }) => {
     document.documentElement.setAttribute("data-theme", nextTheme);
     try {
       localStorage.setItem("tflex_theme", nextTheme);
-    } catch (e) {}
+    } catch {}
   };
 
   return (

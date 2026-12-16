@@ -11,18 +11,21 @@ export const CartProvider = ({ children }) => {
   const [discountPercent, setDiscountPercent] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Load from localStorage
+  // Load from localStorage without synchronous setState in effect
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem("tflex_cart");
-      if (stored) {
-        setCart(JSON.parse(stored));
+    const raf = requestAnimationFrame(() => {
+      try {
+        const stored = localStorage.getItem("tflex_cart");
+        if (stored) {
+          setCart(JSON.parse(stored));
+        }
+      } catch (e) {
+        console.error("Failed to load cart from storage", e);
+      } finally {
+        setIsLoaded(true);
       }
-    } catch (e) {
-      console.error("Failed to load cart from storage", e);
-    } finally {
-      setIsLoaded(true);
-    }
+    });
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   // Save to localStorage

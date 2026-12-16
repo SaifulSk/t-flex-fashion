@@ -137,7 +137,7 @@ export default function CartDrawer() {
             style={{
               width: "100%",
               height: "6px",
-              background: "rgba(255, 255, 255, 0.1)",
+              background: "var(--border-subtle)",
               borderRadius: "99px",
               overflow: "hidden"
             }}
@@ -182,7 +182,8 @@ export default function CartDrawer() {
                   width: "70px",
                   height: "70px",
                   borderRadius: "50%",
-                  background: "rgba(255,255,255,0.05)",
+                  background: "var(--bg-tertiary)",
+                  border: "1px solid var(--border-subtle)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center"
@@ -268,7 +269,7 @@ export default function CartDrawer() {
                   <div style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "4px" }}>
                     {item.isCustom && (
                       <span className="badge badge-purple" style={{ fontSize: "0.65rem" }}>
-                        Custom DTG Print
+                        Custom DTG {item.customDetails?.backItemsCount > 0 && item.customDetails?.frontItemsCount > 0 ? "(2 Sides)" : ""}
                       </span>
                     )}
                     <span style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>
@@ -304,7 +305,9 @@ export default function CartDrawer() {
                           width: "26px",
                           height: "26px",
                           borderRadius: "6px",
-                          background: "rgba(255,255,255,0.08)",
+                          background: "var(--bg-secondary)",
+                          border: "1px solid var(--border-subtle)",
+                          color: "var(--text-main)",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center"
@@ -321,7 +324,9 @@ export default function CartDrawer() {
                           width: "26px",
                           height: "26px",
                           borderRadius: "6px",
-                          background: "rgba(255,255,255,0.08)",
+                          background: "var(--bg-secondary)",
+                          border: "1px solid var(--border-subtle)",
+                          color: "var(--text-main)",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center"

@@ -343,7 +343,7 @@ export default function ProfilePage() {
                       style={{
                         position: "relative",
                         aspectRatio: "1/1",
-                        background: "#0d0e14",
+                        background: "var(--shirt-stage-bg)",
                         borderRadius: "var(--radius-md)",
                         overflow: "hidden",
                         marginBottom: "14px"

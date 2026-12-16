@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { useTheme } from "@/context/ThemeContext";
+import { assetUrl } from "@/lib/assets";
 import {
   ShoppingBag,
   User,
@@ -14,7 +15,6 @@ import {
   Menu,
   X,
   Layers,
-  Shirt,
   Sun,
   Moon
 } from "lucide-react";
@@ -33,6 +33,8 @@ export default function Navbar({ onOpenAuthModal }) {
     { label: "Custom Studio", href: "/customize", highlight: true },
     { label: "Print Quality", href: "/about" }
   ];
+
+  const isDark = mounted && theme === "dark";
 
   return (
     <header
@@ -56,55 +58,27 @@ export default function Navbar({ onOpenAuthModal }) {
           height: "76px"
         }}
       >
-        {/* Brand Logo */}
+        {/* Official T-Flex Fashion PNG Brand Logo */}
         <Link
           href="/"
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "10px",
             textDecoration: "none"
           }}
         >
-          <div
+          <img
+            src={assetUrl(
+              isDark ? "/images/tflex-horizontal-light.png" : "/images/tflex-horizontal-dark.png"
+            )}
+            alt="T-Flex Fashion"
             style={{
-              width: "40px",
-              height: "40px",
-              borderRadius: "12px",
-              background: "var(--gradient-brand)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              boxShadow: "0 0 20px rgba(99, 102, 241, 0.3)"
+              height: "38px",
+              width: "auto",
+              objectFit: "contain",
+              display: "block"
             }}
-          >
-            <Shirt size={22} color="#ffffff" />
-          </div>
-          <div>
-            <span
-              style={{
-                fontSize: "1.3rem",
-                fontWeight: 900,
-                letterSpacing: "-0.5px",
-                fontFamily: "var(--font-display)",
-                color: "var(--text-main)"
-              }}
-            >
-              T-FLEX
-            </span>
-            <span
-              style={{
-                fontSize: "0.7rem",
-                fontWeight: 700,
-                letterSpacing: "2.5px",
-                color: "var(--accent-cyan)",
-                display: "block",
-                lineHeight: "1"
-              }}
-            >
-              FASHION & PRINTS
-            </span>
-          </div>
+          />
         </Link>
 
         {/* Desktop Navigation Links */}
@@ -124,7 +98,7 @@ export default function Navbar({ onOpenAuthModal }) {
                 href={link.href}
                 style={{
                   fontSize: "0.92rem",
-                  fontWeight: 600,
+                  fontWeight: 700,
                   color: isActive
                     ? "var(--accent-cyan)"
                     : link.highlight
@@ -136,18 +110,15 @@ export default function Navbar({ onOpenAuthModal }) {
                   transition: "color 0.2s"
                 }}
               >
-                {link.highlight && (
-                  <Sparkles size={14} color="var(--accent-cyan)" />
-                )}
+                {link.highlight && <Sparkles size={14} color="var(--accent-cyan)" />}
                 {link.label}
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Section: Theme Toggle, Auth & Cart */}
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          {/* Theme Toggle (Light / Dark) */}
+        {/* Right Controls: Theme Toggle, Customize CTA, Auth, Cart */}
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <button
             onClick={toggleTheme}
             style={{
@@ -162,32 +133,26 @@ export default function Navbar({ onOpenAuthModal }) {
               color: "var(--text-main)",
               transition: "all 0.2s ease"
             }}
-            title={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
+            title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
             aria-label="Toggle theme"
           >
-            {mounted && theme === "dark" ? (
-              <Sun size={18} color="#f59e0b" />
-            ) : (
-              <Moon size={18} color="var(--text-main)" />
-            )}
+            {isDark ? <Sun size={18} color="#f59e0b" /> : <Moon size={18} color="var(--text-main)" />}
           </button>
 
-          {/* Studio Quick CTA */}
           <Link
             href="/customize"
             className="btn-primary"
             style={{
               padding: "8px 18px",
-              fontSize: "0.85rem",
+              fontSize: "0.84rem",
               display: "none"
             }}
             id="nav-customize-btn"
           >
-            <Sparkles size={15} />
-            <span>Customize Now</span>
+            <Sparkles size={14} />
+            <span>Start Designing</span>
           </Link>
 
-          {/* User Account / Auth Dropdown */}
           {user ? (
             <div style={{ position: "relative" }}>
               <button
@@ -229,7 +194,14 @@ export default function Navbar({ onOpenAuthModal }) {
                     (user.displayName || user.email || "U")[0].toUpperCase()
                   )}
                 </div>
-                <span style={{ maxWidth: "100px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <span
+                  style={{
+                    maxWidth: "100px",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap"
+                  }}
+                >
                   {user.displayName || user.email?.split("@")[0]}
                 </span>
               </button>
@@ -259,7 +231,14 @@ export default function Navbar({ onOpenAuthModal }) {
                     <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--text-main)" }}>
                       {user.displayName || "Customer"}
                     </div>
-                    <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    <div
+                      style={{
+                        fontSize: "0.75rem",
+                        color: "var(--text-muted)",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis"
+                      }}
+                    >
                       {user.email}
                     </div>
                   </div>
@@ -274,11 +253,10 @@ export default function Navbar({ onOpenAuthModal }) {
                       padding: "8px 12px",
                       borderRadius: "var(--radius-sm)",
                       fontSize: "0.85rem",
-                      color: "var(--text-main)",
-                      transition: "background 0.2s"
+                      color: "var(--text-main)"
                     }}
                   >
-                    <User size={15} /> My Profile & Orders
+                    <User size={15} /> My Profile &amp; Orders
                   </Link>
 
                   <Link
@@ -325,7 +303,7 @@ export default function Navbar({ onOpenAuthModal }) {
               className="btn-secondary"
               style={{
                 padding: "8px 16px",
-                fontSize: "0.85rem"
+                fontSize: "0.84rem"
               }}
             >
               <User size={15} />
@@ -333,7 +311,7 @@ export default function Navbar({ onOpenAuthModal }) {
             </button>
           )}
 
-          {/* Cart Trigger Button */}
+          {/* Cart Trigger */}
           <button
             onClick={() => setIsCartOpen(true)}
             style={{
@@ -346,10 +324,9 @@ export default function Navbar({ onOpenAuthModal }) {
               borderRadius: "var(--radius-full)",
               background: "var(--bg-tertiary)",
               border: "1px solid var(--border-subtle)",
-              color: "var(--text-main)",
-              transition: "all 0.2s"
+              color: "var(--text-main)"
             }}
-            title="Open Cart"
+            title="Open Bag"
           >
             <ShoppingBag size={19} />
             {totalItemsCount > 0 && (
@@ -376,7 +353,7 @@ export default function Navbar({ onOpenAuthModal }) {
             )}
           </button>
 
-          {/* Mobile menu toggle */}
+          {/* Mobile Drawer Trigger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             style={{
@@ -386,6 +363,7 @@ export default function Navbar({ onOpenAuthModal }) {
               color: "var(--text-main)"
             }}
             className="mobile-toggle"
+            aria-label="Menu"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -411,7 +389,7 @@ export default function Navbar({ onOpenAuthModal }) {
               onClick={() => setMobileMenuOpen(false)}
               style={{
                 fontSize: "1.05rem",
-                fontWeight: 600,
+                fontWeight: 700,
                 color: pathname === link.href ? "var(--accent-cyan)" : "var(--text-main)"
               }}
             >

@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { X, Mail, Lock, User, AlertCircle, Sparkles, Check } from "lucide-react";
+import { assetUrl } from "@/lib/assets";
+import { X, Mail, Lock, User, AlertCircle, Check } from "lucide-react";
 
 export default function AuthModal({ isOpen, onClose }) {
   const { signInWithEmail, signUpWithEmail, signInWithGoogle, resetPassword } = useAuth();
@@ -89,21 +90,18 @@ export default function AuthModal({ isOpen, onClose }) {
 
         {/* Modal Header */}
         <div style={{ textAlign: "center", marginBottom: "24px" }}>
-          <div
+          <img
+            src={assetUrl("/images/tflex-icon.png")}
+            alt="T-Flex Fashion"
             style={{
-              width: "48px",
-              height: "48px",
+              width: "52px",
+              height: "52px",
               borderRadius: "14px",
-              background: "var(--gradient-brand)",
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              marginBottom: "12px",
-              boxShadow: "0 0 20px rgba(0, 240, 255, 0.3)"
+              margin: "0 auto 12px",
+              display: "block",
+              boxShadow: "0 6px 20px rgba(15, 23, 42, 0.25)"
             }}
-          >
-            <Sparkles size={24} color="#ffffff" />
-          </div>
+          />
           <h2 style={{ fontSize: "1.4rem", fontWeight: 800 }}>
             {mode === "signin"
               ? "Welcome Back"
@@ -306,7 +304,7 @@ export default function AuthModal({ isOpen, onClose }) {
         <div style={{ textAlign: "center", marginTop: "20px", fontSize: "0.85rem", color: "var(--text-secondary)" }}>
           {mode === "signin" ? (
             <>
-              Don't have an account?{" "}
+              Don&apos;t have an account?{" "}
               <button
                 onClick={() => {
                   setMode("signup");

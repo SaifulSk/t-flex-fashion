@@ -144,27 +144,27 @@ export default function AboutPage() {
             </thead>
             <tbody style={{ color: "var(--text-secondary)" }}>
               <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
-                <td style={{ padding: "14px 10px", fontWeight: 700, color: "#fff" }}>Minimum Order Qty</td>
+                <td style={{ padding: "14px 10px", fontWeight: 700, color: "var(--text-main)" }}>Minimum Order Qty</td>
                 <td style={{ padding: "14px 10px", color: "var(--accent-cyan)", fontWeight: 700 }}>1 Shirt (No Min)</td>
                 <td style={{ padding: "14px 10px" }}>25 - 50 shirts minimum</td>
               </tr>
               <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
-                <td style={{ padding: "14px 10px", fontWeight: 700, color: "#fff" }}>Color Count Limit</td>
-                <td style={{ padding: "14px 10px", color: "var(--accent-cyan)", fontWeight: 700 }}>Unlimited full colors & gradients</td>
+                <td style={{ padding: "14px 10px", fontWeight: 700, color: "var(--text-main)" }}>Color Count Limit</td>
+                <td style={{ padding: "14px 10px", color: "var(--accent-cyan)", fontWeight: 700 }}>Unlimited full colors &amp; gradients</td>
                 <td style={{ padding: "14px 10px" }}>Max 4-6 flat spot colors</td>
               </tr>
               <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
-                <td style={{ padding: "14px 10px", fontWeight: 700, color: "#fff" }}>Hand Feel (Breathability)</td>
+                <td style={{ padding: "14px 10px", fontWeight: 700, color: "var(--text-main)" }}>Hand Feel (Breathability)</td>
                 <td style={{ padding: "14px 10px", color: "var(--accent-cyan)", fontWeight: 700 }}>Soft, breathable fiber bond</td>
                 <td style={{ padding: "14px 10px" }}>Thick rubbery plastic shield</td>
               </tr>
               <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
-                <td style={{ padding: "14px 10px", fontWeight: 700, color: "#fff" }}>Detail Resolution</td>
+                <td style={{ padding: "14px 10px", fontWeight: 700, color: "var(--text-main)" }}>Detail Resolution</td>
                 <td style={{ padding: "14px 10px", color: "var(--accent-cyan)", fontWeight: 700 }}>1200 DPI Photo Quality</td>
                 <td style={{ padding: "14px 10px" }}>150 - 300 DPI halftones</td>
               </tr>
               <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
-                <td style={{ padding: "14px 10px", fontWeight: 700, color: "#fff" }}>Turnaround Time</td>
+                <td style={{ padding: "14px 10px", fontWeight: 700, color: "var(--text-main)" }}>Turnaround Time</td>
                 <td style={{ padding: "14px 10px", color: "var(--accent-cyan)", fontWeight: 700 }}>48 Hours Dispatch</td>
                 <td style={{ padding: "14px 10px" }}>10 - 14 business days</td>
               </tr>
