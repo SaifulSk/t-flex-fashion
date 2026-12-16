@@ -11,15 +11,15 @@ import { assetUrl } from "@/lib/assets";
 export const PRINT_ZONES = {
   oversized: {
     label: "Boxy Oversized",
-    front: { left: 31, top: 28, width: 38, height: 47, label: '12" × 16"' },
-    back: { left: 30, top: 23, width: 40, height: 52, label: '13" × 17"' },
-    neckTagTop: 15.2
+    front: { left: 31, top: 29, width: 38, height: 46, label: '12" × 16"' },
+    back: { left: 30, top: 25, width: 40, height: 49, label: '13" × 17"' },
+    neckTagTop: 16.8
   },
   classic: {
     label: "Classic Crewneck",
-    front: { left: 32, top: 27, width: 36, height: 47, label: '11.5" × 15"' },
-    back: { left: 32, top: 23, width: 36, height: 50, label: '12" × 16"' },
-    neckTagTop: 15.2
+    front: { left: 32, top: 28.5, width: 36, height: 46, label: '11.5" × 15"' },
+    back: { left: 32, top: 24.5, width: 36, height: 49, label: '12" × 16"' },
+    neckTagTop: 16.8
   },
   hoodie: {
     label: "Pullover Hoodie",
@@ -29,9 +29,9 @@ export const PRINT_ZONES = {
   },
   sweatshirt: {
     label: "Crewneck Fleece",
-    front: { left: 31.5, top: 25.5, width: 37, height: 46, label: '12" × 15"' },
+    front: { left: 31.5, top: 29.5, width: 37, height: 43, label: '12" × 15"' },
     back: { left: 31.5, top: 22.5, width: 37, height: 49, label: '12" × 16"' },
-    neckTagTop: 12.6
+    neckTagTop: 15.8
   },
   longsleeve: {
     label: "Cuffed Long Sleeve",
